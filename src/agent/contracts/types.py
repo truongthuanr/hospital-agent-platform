@@ -10,6 +10,17 @@ class ActorType(StrEnum):
     STAFF = "staff"
 
 
+class ExecutionStatus(StrEnum):
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    WAITING_INPUT = "WAITING_INPUT"
+    WAITING_APPROVAL = "WAITING_APPROVAL"
+    RETRY_SCHEDULED = "RETRY_SCHEDULED"
+    RECONCILIATION_REQUIRED = "RECONCILIATION_REQUIRED"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+
+
 class FrozenContract(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -46,4 +57,3 @@ class JobRef(FrozenContract):
     step_id: str
     attempt_no: int
     due_at: datetime
-

@@ -7,6 +7,8 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, JsonValue, field_validator
 
+from agent.contracts.types import ExecutionStatus
+
 
 def finite_json(value: JsonValue) -> JsonValue:
     if isinstance(value, float) and not math.isfinite(value):
@@ -64,17 +66,6 @@ class PublishedVersionResponse(VersionedResponse):
     agent_id: str
     version: str
     snapshot_hash: str
-
-
-class ExecutionStatus(StrEnum):
-    PENDING = "PENDING"
-    RUNNING = "RUNNING"
-    WAITING_INPUT = "WAITING_INPUT"
-    WAITING_APPROVAL = "WAITING_APPROVAL"
-    RETRY_SCHEDULED = "RETRY_SCHEDULED"
-    RECONCILIATION_REQUIRED = "RECONCILIATION_REQUIRED"
-    COMPLETED = "COMPLETED"
-    FAILED = "FAILED"
 
 
 class CreateExecutionRequest(VersionedRequest):
