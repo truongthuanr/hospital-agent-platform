@@ -8,6 +8,7 @@ from agent.db import Base
 from agent.contracts import idempotency as idempotency_models  # noqa: F401
 from agent.identity import models as identity_models  # noqa: F401
 from agent.registry import models as registry_models  # noqa: F401
+from agent.runtime import models as runtime_models  # noqa: F401
 
 config = context.config
 if config.config_file_name:
